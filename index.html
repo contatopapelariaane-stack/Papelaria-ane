@@ -219,30 +219,31 @@ const PIX_KEY = '(11) 99945-2411';
 
 const services = [
   {id:1,name:'Cópia Preto e Branco',price:1,icon:'🖨️',cat:'impressao'},
-  {id:2,name:'Cópia Colorida',price:2,icon:'🎨',cat:'impressao'},
+  {id:2,name:'Cópia Colorida',price:2.5,icon:'🎨',cat:'impressao'},
   {id:3,name:'Impressão de documentos A4 (P&B)',price:1.5,icon:'📄',cat:'impressao'},
   {id:4,name:'Impressão de documentos A4 (Colorido)',price:2.5,icon:'📝',cat:'impressao'},
-  {id:5,name:'Impressão de boletos/comprovantes',price:1.5,icon:'🧾',cat:'impressao'},
-  {id:6,name:'Plastificação RG, CPF, CNH, SUS e Título de Eleitor',price:5,icon:'🪪',cat:'plastificacao'},
-  {id:7,name:'Plastificação Documento/Foto em 10x15',price:6,icon:'🖼️',cat:'plastificacao'},
-  {id:8,name:'Plastificação Documentos/Foto tamanho A4',price:8,icon:'🛡️',cat:'plastificacao'},
-  {id:9,name:'Impressão de fotos 3x4 (6 unidades)',price:6,icon:'📸',cat:'fotos'},
-  {id:10,name:'Impressão de fotos 10x15',price:6,icon:'📷',cat:'fotos'},
-  {id:11,name:'Impressão de fotos 13x18',price:7,icon:'🖼️',cat:'fotos'},
-  {id:12,name:'Impressão de fotos 15x21',price:10,icon:'📸',cat:'fotos'},
-  {id:13,name:'Impressão de fotos 20x25',price:15,icon:'🎆',cat:'fotos'},
-  {id:14,name:'Impressão Polaroid 7x10',price:4,icon:'📹',cat:'fotos'},
-  {id:15,name:'Segunda via de contas',price:6,icon:'📄',cat:'digital'},
-  {id:16,name:'Consulta de débitos de veículo',price:10,icon:'🏛️',cat:'digital'},
-  {id:17,name:'Criação de currículo simples',price:15,icon:'💼',cat:'digital'},
+  {id:5,name:'Plastificação RG, CPF, CNH, SUS e Título de Eleitor',price:5,icon:'🪪',cat:'plastificacao'},
+  {id:6,name:'Plastificação Documento/Foto em 10x15',price:6,icon:'🖼️',cat:'plastificacao'},
+  {id:7,name:'Plastificação Documentos/Foto tamanho A4',price:8,icon:'🛡️',cat:'plastificacao'},
+  {id:8,name:'Impressão de fotos 3x4 (4 unidades)',price:5,icon:'📸',cat:'fotos'},
+  {id:9,name:'Impressão de fotos 10x15',price:6,icon:'📷',cat:'fotos'},
+  {id:10,name:'Impressão de fotos 13x18',price:8,icon:'🖼️',cat:'fotos'},
+  {id:11,name:'Impressão de fotos 15x21',price:10,icon:'📸',cat:'fotos'},
+  {id:12,name:'Impressão de fotos 20x25',price:15,icon:'🎆',cat:'fotos'},
+  {id:13,name:'Impressão Polaroid 7x10 (3 unidades)',price:6,icon:'📹',cat:'fotos'},
+  {id:14,name:'Polaroid Magnética Personalizada (1 unidade)',price:5,icon:'🧲',cat:'magnetica'},
+  {id:15,name:'Polaroid Magnética Personalizada (kit 06 unidades)',price:24.9,icon:'🧲',cat:'magnetica'},
+  {id:16,name:'Segunda via de contas',price:6,icon:'📄',cat:'digital'},
+  {id:17,name:'Consulta de débitos de veículo',price:10,icon:'🏛️',cat:'digital'},
   {id:18,name:'Criação de e-mail',price:10,icon:'📧',cat:'digital'},
-  {id:19,name:'Agendamento de serviços (RG, CNH, Sabesp e outros)',price:15,icon:'📅',cat:'digital',consult:true},
-  {id:20,name:'Topo de bolo personalizado',price:35,icon:'🎂',cat:'personalizacao',consult:true,from:true},
-  {id:21,name:'Topo de bolo (temas simples, pronta entrega)',price:15,icon:'🧁',cat:'personalizacao',from:true},
-  {id:22,name:'Adesivos Personalizados',price:3,icon:'✨',cat:'personalizacao',consult:true,from:true},
-  {id:23,name:'Tags personalizadas',price:4,icon:'🏷️',cat:'personalizacao',consult:true,from:true},
-  {id:24,name:'Tags pronta entrega',price:0,icon:'🏷️',cat:'personalizacao',consult:true,consultPrice:true},
-  {id:25,name:'Lembrancinhas personalizadas',price:0,icon:'🎁',cat:'personalizacao',consult:true,consultPrice:true}
+  {id:19,name:'Criação de currículo simples',price:15,icon:'💼',cat:'digital'},
+  {id:20,name:'Agendamento de serviços (RG, CNH e documentação; Sabesp e outros sob consulta)',price:15,icon:'📅',cat:'digital',consult:true},
+  {id:21,name:'Topo de bolo personalizado',price:25,icon:'🎂',cat:'personalizacao',consult:true,from:true},
+  {id:22,name:'Topo de bolo (temas simples, pronta entrega)',price:15,icon:'🧁',cat:'personalizacao',from:true},
+  {id:23,name:'Adesivos Personalizados (por folha A4)',price:6,icon:'✨',cat:'personalizacao',consult:true,from:true},
+  {id:24,name:'Tags personalizadas (20 unidades)',price:18,icon:'🏷️',cat:'personalizacao'},
+  {id:25,name:'Tags a pronta entrega',price:0,icon:'🏷️',cat:'personalizacao',consult:true,consultPrice:true},
+  {id:26,name:'Lembrancinhas personalizadas',price:0,icon:'🎁',cat:'personalizacao',consult:true,consultPrice:true}
 ];
 
 let selected = {};
@@ -250,7 +251,7 @@ let category = 'all';
 let payment = null;
 let delivery = null;
 
-const labels = {all:'Todos',impressao:'Impressões',fotos:'Fotos',plastificacao:'Plastificação',digital:'Digitais',personalizacao:'Personalizados'};
+const labels = {all:'Todos',impressao:'Impressões',fotos:'Fotos',magnetica:'Magnética',plastificacao:'Plastificação',digital:'Digitais',personalizacao:'Personalizados'};
 document.getElementById('tabs').innerHTML = Object.entries(labels).map(([k,v])=>`<button class="tab ${k==='all'?'active':''}" data-cat="${k}">${v}</button>`).join('');
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()});
 document.querySelectorAll('.pay').forEach(b=>b.onclick=()=>{payment=b.dataset.pay;document.querySelectorAll('.pay').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('pix').classList.toggle('show',payment==='pix');update()});

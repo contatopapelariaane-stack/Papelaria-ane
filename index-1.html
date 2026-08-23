@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papelaria Ane | Sua papelaria completa</title>
+  <meta name="description" content="Papelaria Ane - Impressões, fotos, plastificações, serviços digitais e personalizados.">
+  <meta name="theme-color" content="#ff6b9d">
+  <style>
+    :root{
+      --pink:#ff6b9d;--coral:#f67280;--light:#fff5f7;--light2:#ffe8ec;
+      --dark:#2d3748;--muted:#666;--white:#fff;--shadow:0 10px 30px rgba(255,107,157,.16)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;color:var(--dark);background:#fff}
+    a{text-decoration:none}
+    button,input{font:inherit}
+    .wrap{max-width:1200px;margin:auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--pink),var(--coral));box-shadow:0 4px 20px rgba(0,0,0,.15)}
+    nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:23px}
+    .brand-icon{background:#fff;border-radius:12px;padding:10px;font-size:25px}
+    .menu{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+    .menu a{color:#fff;font-weight:700;padding:10px 15px;border-radius:10px;background:#ffffff1c}
+    .menu a:hover{background:#ffffff40}
+    .hero{padding:85px 20px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--pink),#c06c84 55%,var(--coral));overflow:hidden}
+    .hero .emoji{font-size:64px}
+    h1{font-size:clamp(38px,6vw,58px);margin:12px 0;font-weight:900}
+    .hero p{font-size:20px;max-width:800px;margin:0 auto 30px;line-height:1.6}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:15px 24px;font-weight:800;cursor:pointer}
+    .btn-white{background:#fff;color:var(--pink);box-shadow:0 8px 24px #0003}
+    section{padding:75px 20px}
+    .title{text-align:center;color:var(--pink);font-size:40px;margin:0 0 10px}
+    .subtitle{text-align:center;color:var(--muted);margin:0 auto 42px;max-width:680px;line-height:1.6}
+    .about-grid,.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px}
+    .about-box,.feature,.contact-card{border-radius:20px;background:linear-gradient(135deg,var(--light),var(--light2));box-shadow:var(--shadow)}
+    .about-box{padding:32px;font-size:17px;line-height:1.8}
+    .features{display:grid;gap:15px}
+    .feature{padding:20px;display:flex;align-items:center;gap:14px;border-left:5px solid var(--pink);background:#fff}
+    .feature span{font-size:28px}
+    .services{background:linear-gradient(135deg,var(--light),var(--light2))}
+    .calculator{background:#fff;border-radius:25px;padding:28px;box-shadow:0 20px 60px #00000014}
+    .search{width:100%;padding:16px 18px;border:2px solid var(--light2);border-radius:14px;outline:0;margin-bottom:18px}
+    .search:focus{border-color:var(--pink)}
+    .tabs{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:25px}
+    .tab{border:0;border-radius:12px;padding:11px 16px;background:var(--light2);color:var(--pink);font-weight:800;cursor:pointer}
+    .tab.active{background:linear-gradient(135deg,var(--pink),var(--coral));color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+    .card{background:linear-gradient(135deg,var(--light),var(--light2));border:2px solid transparent;border-radius:16px;padding:18px;cursor:pointer;transition:.2s}
+    .card:hover{transform:translateY(-3px);border-color:var(--pink)}
+    .card.selected{background:linear-gradient(135deg,var(--pink),var(--coral));color:#fff}
+    .card-top{display:flex;justify-content:space-between;gap:10px}
+    .card h3{font-size:15px;margin:0 0 7px;line-height:1.35}
+    .price{font-weight:900;color:var(--pink);font-size:19px}
+    .selected .price{color:#fff}
+    .icon{font-size:27px}
+    .qty{display:none;margin-top:14px}
+    .selected .qty{display:block}
+    .qty label{display:block;font-size:11px;font-weight:800;margin-bottom:6px;text-transform:uppercase}
+    .qty input{width:100%;padding:10px;border:2px solid var(--light2);border-radius:10px;text-align:center;font-weight:800}
+    .summary{margin-top:25px;padding:25px;border-radius:20px;background:linear-gradient(135deg,var(--pink),var(--coral));color:#fff}
+    .summary h3{margin-top:0}
+    .summary-item{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff55;font-size:14px}
+    .total{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #ffffff66;margin-top:15px;padding-top:17px;font-size:25px;font-weight:900}
+    .payments{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+    .pay{border:2px solid #ffffff55;background:#ffffff22;color:#fff;border-radius:11px;padding:12px;cursor:pointer;font-weight:800}
+    .pay.selected{background:#fff;color:var(--pink)}
+    .pix{display:none;background:#ffffff22;border:1px solid #ffffff66;padding:15px;border-radius:12px;margin-bottom:15px}
+    .pix.show{display:block}
+    .checkout{width:100%;background:#fff;color:var(--pink);font-size:17px}
+    .notice{font-size:12px;opacity:.9;margin-top:12px}
+    .suggest{background:linear-gradient(135deg,var(--light2),var(--light));text-align:center}
+    .suggest-box{max-width:900px;margin:auto;padding:45px 25px;border-radius:25px;background:linear-gradient(135deg,var(--pink),var(--coral));color:#fff}
+    .suggest-box h2{font-size:32px;margin:0 0 15px}
+    .contact-card{text-align:center;padding:28px}
+    .contact-card .ico{font-size:42px}
+    .contact-card h3{color:var(--pink)}
+    .contact-btn{background:var(--pink);color:#fff}
+    footer{padding:35px 20px;text-align:center;background:linear-gradient(135deg,var(--pink),var(--coral));color:#fff}
+    .modal{display:none;position:fixed;inset:0;background:#000b;z-index:100;padding:20px;align-items:center;justify-content:center}
+    .modal.show{display:flex}
+    .modal-box{background:#fff;border-radius:22px;max-width:600px;width:100%;max-height:90vh;overflow:auto}
+    .modal-head{padding:25px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--pink),var(--coral));border-radius:22px 22px 0 0}
+    .modal-body{padding:25px}
+    .delivery{display:grid;gap:12px}
+    .delivery-option{padding:18px;border:3px solid var(--light2);border-radius:14px;cursor:pointer}
+    .delivery-option.selected{border-color:var(--pink)}
+    .form-group{margin:14px 0}.form-group label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}
+    .form-input{width:100%;padding:12px;border:2px solid var(--light2);border-radius:10px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .address-form{display:none}.address-form.show{display:block}
+    .modal-actions{display:flex;gap:10px;padding:0 25px 25px}.modal-actions .btn{flex:1}
+    .btn-cancel{background:#eee;color:#555}.btn-confirm{background:var(--pink);color:#fff}
+    @media(max-width:760px){
+      nav{flex-direction:column;padding:12px 0}.menu{justify-content:center}
+      .hero{padding:60px 20px}.hero p{font-size:17px}
+      section{padding:55px 20px}.title{font-size:32px}
+      .payments{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}
+    }
+    @media(max-width:420px){.payments{grid-template-columns:1fr}.calculator{padding:18px}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-icon">📄</span>Papelaria Ane</a>
+    <ul class="menu">
+      <li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li><li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="emoji">✨📚✨</div>
+  <h1>Sua papelaria completa</h1>
+  <p>Qualidade, carinho e criatividade em cada detalhe 💕! Aqui temos impressões, plastificações, personalizações e muito mais.</p>
+  <button class="btn btn-white" onclick="document.getElementById('servicos').scrollIntoView()">🛍️ Ver Serviços</button>
+</section>
+
+<section id="sobre">
+  <div class="wrap">
+    <h2 class="title">Sobre Nós</h2><p class="subtitle">Conheça a Papelaria Ane</p>
+    <div class="about-grid">
+      <div class="about-box">Bem-vindo à Papelaria Ane! Nossa missão é oferecer praticidade e excelência no atendimento, sempre pensando nas necessidades dos nossos clientes. Nos acompanhe pelo Instagram <b>@papelaria.ane</b>.</div>
+      <div class="features">
+        <div class="feature"><span>⚡</span><b>Atendimento rápido e eficiente</b></div>
+        <div class="feature"><span>💎</span><b>Produtos e serviços de qualidade</b></div>
+        <div class="feature"><span>💰</span><b>Preços justos e acessíveis</b></div>
+        <div class="feature"><span>🎨</span><b>Personalizações exclusivas</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="services">
+  <div class="wrap">
+    <h2 class="title">Nossos Serviços</h2>
+    <p class="subtitle">Selecione os serviços desejados e faça seu orçamento.</p>
+    <div class="calculator">
+      <input id="search" class="search" placeholder="🔎 Buscar serviços..." oninput="render()">
+      <div class="tabs" id="tabs"></div>
+      <div class="grid" id="services"></div>
+      <div class="summary">
+        <h3>📋 Resumo do Pedido</h3>
+        <div id="summary"><p>Selecione os serviços para ver o resumo.</p></div>
+        <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+        <h4>💳 Forma de Pagamento</h4>
+        <div class="payments" id="payments">
+          <button class="pay" data-pay="credito">💳 Crédito</button>
+          <button class="pay" data-pay="debito">💰 Débito</button>
+          <button class="pay" data-pay="pix">📱 PIX</button>
+          <button class="pay" data-pay="dinheiro">💵 Dinheiro</button>
+        </div>
+        <div id="pix" class="pix"><b>Chave PIX (celular)</b><br><span id="pixkey">(11) 99945-2411</span>
+          <button class="btn" style="margin-top:10px;background:#fff;color:var(--pink)" onclick="copyPix()">Copiar PIX</button>
+        </div>
+        <button id="checkout" class="btn checkout" disabled>🛒 Finalizar Pedido</button>
+        <div class="notice">O pedido será enviado pelo WhatsApp para confirmação.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="suggest">
+  <div class="suggest-box">
+    <h2>Não encontrou o que precisa?</h2>
+    <p>Estamos sempre prontos para atender pedidos especiais e personalizados!</p>
+    <a class="btn btn-white" target="_blank" href="https://wa.me/5511999452411?text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20um%20servi%C3%A7o%20que%20n%C3%A3o%20est%C3%A1%20na%20lista.">💬 Falar pelo WhatsApp</a>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <h2 class="title">Entre em Contato</h2><p class="subtitle">Estamos prontos para atender você!</p>
+    <div class="contact-grid">
+      <div class="contact-card"><div class="ico">📱</div><h3>WhatsApp</h3><p>(11) 99945-2411</p><a class="btn contact-btn" target="_blank" href="https://wa.me/5511999452411">Chamar no WhatsApp</a></div>
+      <div class="contact-card"><div class="ico">☎️</div><h3>Telefone</h3><p>(11) 99945-2411</p><a class="btn contact-btn" href="tel:+5511999452411">Ligar agora</a></div>
+      <div class="contact-card"><div class="ico">📧</div><h3>E-mail</h3><p>contatopapelariaane@gmail.com</p><a class="btn contact-btn" href="mailto:contatopapelariaane@gmail.com">Enviar e-mail</a></div>
+      <div class="contact-card"><div class="ico">📍</div><h3>Endereço</h3><p>Estrada do Rossi nº 211<br>Chácara Ivoturucaia<br>CEP 13234-300</p><a class="btn contact-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Estrada+do+Rossi+211+Chácara+Ivoturucaia+CEP+13234-300">Ver no mapa</a></div>
+      <div class="contact-card"><div class="ico">📸</div><h3>Instagram</h3><p>@papelaria.ane</p><a class="btn contact-btn" target="_blank" href="https://www.instagram.com/papelaria.ane/">Seguir no Instagram</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><b>📄✨ Papelaria Ane - Sua papelaria completa! ✨📄</b><br><small>© 2026 Papelaria Ane. Todos os direitos reservados.</small></footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>📦 Como deseja receber?</h2></div>
+    <div class="modal-body">
+      <div class="delivery">
+        <div class="delivery-option" data-delivery="pickup"><b>🏪 Retirar</b><br><small>Consulte disponibilidade pelo WhatsApp.</small></div>
+        <div class="delivery-option" data-delivery="address"><b>🚚 Receber no endereço</b><br><small>Preencha seus dados para entrega.</small></div>
+      </div>
+      <form id="addressForm" class="address-form">
+        <div class="form-group"><label>Nome completo *</label><input id="name" class="form-input" required></div>
+        <div class="form-group"><label>Endereço *</label><input id="address" class="form-input" required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Número *</label><input id="number" class="form-input" required></div>
+          <div class="form-group"><label>Complemento</label><input id="complement" class="form-input"></div>
+        </div>
+        <div class="form-group"><label>CEP *</label><input id="cep" class="form-input" maxlength="9" required></div>
+      </form>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button id="confirm" class="btn btn-confirm" disabled>Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WHATSAPP = '5511999452411';
+const PIX_KEY = '(11) 99945-2411';
+
+const services = [
+  {id:1,name:'Cópia Preto e Branco',price:1,icon:'🖨️',cat:'impressao'},
+  {id:2,name:'Cópia Colorida',price:2,icon:'🎨',cat:'impressao'},
+  {id:3,name:'Impressão de documentos A4 (P&B)',price:1.5,icon:'📄',cat:'impressao'},
+  {id:4,name:'Impressão de documentos A4 (Colorido)',price:2.5,icon:'📝',cat:'impressao'},
+  {id:5,name:'Impressão de boletos/comprovantes',price:1.5,icon:'🧾',cat:'impressao'},
+  {id:6,name:'Plastificação RG, CPF, CNH, SUS e Título de Eleitor',price:5,icon:'🪪',cat:'plastificacao'},
+  {id:7,name:'Plastificação Documento/Foto em 10x15',price:6,icon:'🖼️',cat:'plastificacao'},
+  {id:8,name:'Plastificação Documentos/Foto tamanho A4',price:8,icon:'🛡️',cat:'plastificacao'},
+  {id:9,name:'Impressão de fotos 3x4 (6 unidades)',price:6,icon:'📸',cat:'fotos'},
+  {id:10,name:'Impressão de fotos 10x15',price:6,icon:'📷',cat:'fotos'},
+  {id:11,name:'Impressão de fotos 13x18',price:7,icon:'🖼️',cat:'fotos'},
+  {id:12,name:'Impressão de fotos 15x21',price:10,icon:'📸',cat:'fotos'},
+  {id:13,name:'Impressão de fotos 20x25',price:15,icon:'🎆',cat:'fotos'},
+  {id:14,name:'Impressão Polaroid 7x10',price:4,icon:'📹',cat:'fotos'},
+  {id:15,name:'Segunda via de contas',price:6,icon:'📄',cat:'digital'},
+  {id:16,name:'Consulta de débitos de veículo',price:10,icon:'🏛️',cat:'digital'},
+  {id:17,name:'Criação de currículo simples',price:15,icon:'💼',cat:'digital'},
+  {id:18,name:'Criação de e-mail',price:10,icon:'📧',cat:'digital'},
+  {id:19,name:'Agendamento de serviços (RG, CNH, Sabesp e outros)',price:15,icon:'📅',cat:'digital',consult:true},
+  {id:20,name:'Topo de bolo personalizado',price:35,icon:'🎂',cat:'personalizacao',consult:true,from:true},
+  {id:21,name:'Topo de bolo (temas simples, pronta entrega)',price:15,icon:'🧁',cat:'personalizacao',from:true},
+  {id:22,name:'Adesivos Personalizados',price:3,icon:'✨',cat:'personalizacao',consult:true,from:true},
+  {id:23,name:'Tags personalizadas',price:4,icon:'🏷️',cat:'personalizacao',consult:true,from:true},
+  {id:24,name:'Tags pronta entrega',price:0,icon:'🏷️',cat:'personalizacao',consult:true,consultPrice:true},
+  {id:25,name:'Lembrancinhas personalizadas',price:0,icon:'🎁',cat:'personalizacao',consult:true,consultPrice:true}
+];
+
+let selected = {};
+let category = 'all';
+let payment = null;
+let delivery = null;
+
+const labels = {all:'Todos',impressao:'Impressões',fotos:'Fotos',plastificacao:'Plastificação',digital:'Digitais',personalizacao:'Personalizados'};
+document.getElementById('tabs').innerHTML = Object.entries(labels).map(([k,v])=>`<button class="tab ${k==='all'?'active':''}" data-cat="${k}">${v}</button>`).join('');
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()});
+document.querySelectorAll('.pay').forEach(b=>b.onclick=()=>{payment=b.dataset.pay;document.querySelectorAll('.pay').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('pix').classList.toggle('show',payment==='pix');update()});
+
+function money(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function render(){
+  const term=document.getElementById('search').value.toLowerCase();
+  document.getElementById('services').innerHTML=services.filter(s=>(category==='all'||s.cat===category)&&s.name.toLowerCase().includes(term)).map(s=>{
+    const q=selected[s.id]||0;
+    const price=s.consultPrice?'Consultar':(s.from?'a partir de ':'')+money(s.price);
+    return `<div class="card ${q?'selected':''}" onclick="toggle(${s.id})">
+      <div class="card-top"><div><h3>${s.name}</h3><div class="price">${price}</div></div><span class="icon">${s.icon}</span></div>
+      <div class="qty"><label>Quantidade</label><input type="number" min="1" value="${q||1}" onclick="event.stopPropagation()" onchange="setQty(${s.id},this.value)"></div>
+    </div>`
+  }).join('');
+}
+function toggle(id){selected[id]?delete selected[id]:selected[id]=1;render();update()}
+function setQty(id,v){const q=Math.max(0,parseInt(v)||0);if(q)selected[id]=q;else delete selected[id];render();update()}
+function update(){
+  let total=0,items=[];
+  Object.entries(selected).forEach(([id,q])=>{const s=services.find(x=>x.id==id);const sub=s.price*q;total+=sub;items.push(`<div class="summary-item"><span>${s.name} × ${q}</span><b>${money(sub)}</b></div>`)});
+  document.getElementById('summary').innerHTML=items.length?items.join(''):'<p>Selecione os serviços para ver o resumo.</p>';
+  document.getElementById('total').textContent=money(total);
+  document.getElementById('checkout').disabled=!items.length||!payment;
+}
+function hasConsult(){return Object.keys(selected).some(id=>services.find(s=>s.id==id)?.consult)}
+function copyPix(){navigator.clipboard?.writeText(PIX_KEY).then(()=>alert('Chave PIX copiada!')).catch(()=>alert('Copie manualmente: '+PIX_KEY))}
+function openModal(){document.getElementById('modal').classList.add('show');delivery=null;document.querySelectorAll('.delivery-option').forEach(x=>x.classList.remove('selected'));document.getElementById('addressForm').classList.remove('show');document.getElementById('confirm').disabled=true}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function buildMessage(){
+  let total=0,msg='🛍️ Olá, Papelaria Ane!\n\nGostaria de fazer um pedido:\n\n📋 Itens do pedido\n';
+  Object.entries(selected).forEach(([id,q])=>{const s=services.find(x=>x.id==id);const sub=s.price*q;total+=sub;msg+=`• ${q}x ${s.name} — ${money(sub)}\n`});
+  msg+=`\n💰 Total: ${money(total)}\n💳 Pagamento: ${payment==='credito'?'Cartão de Crédito':payment==='debito'?'Cartão de Débito':payment==='pix'?'PIX':'Dinheiro'}\n`;
+  if(delivery==='pickup') msg+='📦 Retirada: A combinar\n';
+  if(delivery==='address'){
+    const name=document.getElementById('name').value,address=document.getElementById('address').value,number=document.getElementById('number').value,comp=document.getElementById('complement').value,cep=document.getElementById('cep').value;
+    msg+=`📦 Entrega: ${name}\n${address}, ${number}${comp?', '+comp:''}\nCEP: ${cep}\n`;
+  }
+  msg+='\nAguardo a confirmação do meu pedido!\n\n(Pedido realizado pelo site papelariaane.com.br 💕)';
+  return msg;
+}
+function send(){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(buildMessage()),'_blank');closeModal()}
+document.getElementById('checkout').onclick=()=>hasConsult()?sendConsult():openModal();
+function sendConsult(){delivery='pickup';send()}
+document.querySelectorAll('.delivery-option').forEach(o=>o.onclick=()=>{delivery=o.dataset.delivery;document.querySelectorAll('.delivery-option').forEach(x=>x.classList.remove('selected'));o.classList.add('selected');document.getElementById('addressForm').classList.toggle('show',delivery==='address');validate()});
+function validate(){let ok=!!delivery;if(delivery==='address')ok=['name','address','number','cep'].every(id=>document.getElementById(id).value.trim());document.getElementById('confirm').disabled=!ok}
+['name','address','number','cep'].forEach(id=>document.getElementById(id).addEventListener('input',validate));
+document.getElementById('cep').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>5)v=v.slice(0,5)+'-'+v.slice(5);e.target.value=v});
+document.getElementById('confirm').onclick=send;
+render();update();
+</script>
+</body>
+</html>
